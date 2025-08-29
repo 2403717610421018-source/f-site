@@ -13,25 +13,23 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
 
 /* Sections */
 .section {
-  position: relative; /* changed from absolute for mobile visibility */
+  position: relative;
   width: 100%;
-  min-height: 100vh; /* fills screen but allows scrolling if needed */
+  min-height: 100vh; 
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
   padding: 50px 20px;
-  overflow-y: auto;
-  -webkit-overflow-scrolling: touch;
-  transition: opacity 1.5s ease, transform 1.5s ease;
+  overflow: hidden;
+  transition: opacity 1s ease;
 }
-.hidden { opacity: 0; pointer-events: none; transform: scale(1.1); display: none; }
+.hidden { display: none; }
 
-/* Background gradient for sections */
+/* Background gradient */
 .heart-bg {
   background: radial-gradient(circle at center, #ff9a9e 0%, #ffccd5 50%, #fad0c4 100%);
   text-align: center;
-  overflow: hidden;
 }
 
 /* Floating hearts & texts */
@@ -50,7 +48,7 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
   to   { transform: translateY(-10vh); opacity: 0; }
 }
 
-/* Title heartbeat animation */
+/* Titles heartbeat animation */
 .welcome-text, .memory-title {
   font-size: 2.5rem;
   color: #fff;
@@ -65,7 +63,7 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
   75% { transform: scale(1.1); }
 }
 
-/* Anniversary/Memory message with watery glow */
+/* Messages with watery glow */
 .welcome-msg, .memory-text {
   color: #fff;
   font-size: 1.3rem;
@@ -119,10 +117,9 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
 </head>
 <body>
 
-<!-- Cursor-follow bubbles container -->
 <div id="cursorBubbles"></div>
 
-<!-- Opening Section -->
+<!-- Slide 1: Opening -->
 <div class="section heart-bg" id="opening">
   <div id="bubbles"></div>
   <h1 class="welcome-text">💖 Happy 1st Anniversary 💖</h1>
@@ -151,7 +148,7 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
   <button class="start-btn" onclick="nextSlide('slide2','slide3')">Next Memory ➝</button>
 </div>
 
-<!-- Slide 3: Placeholder for Next Memory -->
+<!-- Slide 3: Placeholder -->
 <div class="section heart-bg hidden" id="slide3">
   <div id="bubbles3"></div>
   <h2 class="memory-title">🌸 Day 2: First Date 🌸</h2>
@@ -164,55 +161,54 @@ html, body { height: 100%; font-family: "Segoe UI", sans-serif;
 
 <script>
 // Floating bubbles texts
-const bubbleTexts = [
-  "❤","💖","💕",
-  "JSSSURYA ❤️ JSSPRIYA",
-  "Forever Love 💞",
-  "💘 My Heart is Yours 💘",
-  "1 Year of Us 💍",
-  "💓 Together Always 💓"
-];
+const bubbleTexts = ["❤","💖","💕","JSSSURYA ❤️ JSSPRIYA","Forever Love 💞","💘 My Heart is Yours 💘","1 Year of Us 💍","💓 Together Always 💓"];
 
 function createHeartForSlide(bubbleId) {
   const heart = document.createElement("div");
-  heart.classList.add("bubble");
+  heart.className = "bubble";
   heart.innerHTML = bubbleTexts[Math.floor(Math.random()*bubbleTexts.length)];
-  heart.style.left = Math.random()*100 + "vw";
-  heart.style.fontSize = (Math.random()*20+15) + "px";
-  heart.style.animationDuration = (Math.random()*6+4) + "s";
+  heart.style.left = Math.random()*90 + "vw";
+  heart.style.fontSize = (Math.random()*20+15)+"px";
+  heart.style.animationDuration = (Math.random()*6+4)+"s";
   document.getElementById(bubbleId).appendChild(heart);
-  setTimeout(()=>{ heart.remove(); }, 10000);
+  setTimeout(()=>heart.remove(),10000);
 }
 
 // Generate bubbles for each section
-setInterval(()=>{ createHeartForSlide('bubbles'); }, 700);
-setInterval(()=>{ createHeartForSlide('bubbles2'); }, 700);
-setInterval(()=>{ createHeartForSlide('bubbles3'); }, 700);
+setInterval(()=>createHeartForSlide('bubbles'),700);
+setInterval(()=>createHeartForSlide('bubbles2'),700);
+setInterval(()=>createHeartForSlide('bubbles3'),700);
 
 // Slide transition
-function nextSlide(currentId, nextId) {
+function nextSlide(currentId,nextId){
   document.getElementById(currentId).classList.add("hidden");
-  setTimeout(()=>{ document.getElementById(nextId).classList.remove("hidden"); }, 1000);
+  document.getElementById(nextId).classList.remove("hidden");
 }
 
-// Cursor-following hearts for mouse & touch
-function createCursorHeart(x, y) {
+// Cursor-follow hearts
+function createCursorHeart(x,y){
   const bubble = document.createElement("div");
-  bubble.classList.add("cursor-bubble");
-  const bubbleEmojis = ["❤","💖","💕","💘","💞"];
-  bubble.innerHTML = bubbleEmojis[Math.floor(Math.random()*bubbleEmojis.length)];
+  bubble.className = "cursor-bubble";
+  const emojis = ["❤","💖","💕","💘","💞"];
+  bubble.innerHTML = emojis[Math.floor(Math.random()*emojis.length)];
   bubble.style.left = x + "px";
   bubble.style.top = y + "px";
   bubble.style.fontSize = (Math.random()*15+15)+"px";
-  bubble.style.opacity = 1;
   document.getElementById("cursorBubbles").appendChild(bubble);
   setTimeout(()=>{
-    bubble.style.transform = `translateY(-50px) scale(0.5)`;
+    bubble.style.transform = "translateY(-50px) scale(0.5)";
     bubble.style.opacity = 0;
-  }, 50);
-  setTimeout(()=>{ bubble.remove(); }, 800);
+  },50);
+  setTimeout(()=>bubble.remove(),800);
 }
 
-// Mouse support
-document.addEventListener("mousemove", e=> createCursorHeart(e.clientX, e.clientY));
-//
+// Mouse
+document.addEventListener("mousemove", e=> createCursorHeart(e.clientX,e.clientY));
+// Mobile
+document.addEventListener("touchmove", e=>{
+  const touch = e.touches[0];
+  createCursorHeart(touch.clientX,touch.clientY);
+});
+</script>
+</body>
+</html>
